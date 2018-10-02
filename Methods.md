@@ -85,7 +85,9 @@ await User.withTransaction(async () => {
 ```
 let u1 = await User.create({username: 'zhangsan', age: 20})
 let u2 = await User.create({username: 'zhangsan', age: 20})
-let u3 = await User.create({username: 'zhangsan', age: 20})
+let u3 = await User.create({username: 'zhangsan'}, (u) => {
+  u.age = 20
+})
 ```
 
 
@@ -93,7 +95,9 @@ let u3 = await User.create({username: 'zhangsan', age: 20})
 > update(object, blockAfn)
 ```
 let u1 = await User.create({username: 'zhangsan', age: 20})
-await u1.update({username: 'lisi2'})
+await u1.update({username: 'lisi2'}, (u) => {
+  u.age = 21
+})
 ```
 > save()
 ```
