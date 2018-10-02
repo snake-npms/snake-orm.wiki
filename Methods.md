@@ -14,9 +14,12 @@ return `user instance` or `null`
 
 > where (options, ...args)
 ```
-let users1 = await User.where({username: 'u1', age: 1})
-let users2 = await User.where('username = ?', 'u1')
-let users3 = await User.where({username: ['u1', 'u2']})
+let users1 = await User.where({username: 'u1'}).where({age: 1})
+let users2 = await User.where({username: 'u1', age: 1})
+let users3 = await User.where('username = ?', 'u1')
+let users4 = await User.where({username: ['u1', 'u2']})
+let users5 = await User.where('age > 10')
+let users6 = await users5.where({username: 'ua'})
 ```
 return `user instance array` or `[]`
 
