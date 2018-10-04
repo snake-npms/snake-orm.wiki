@@ -113,6 +113,13 @@ await User.withTransaction(async () => {
 
 --- 
 
+- findOrCreateBy (object, blockAfn)
+```
+let u1 = await User.findOrCreateBy({username: 'find-or-create-by'}, (u) => {u.age = 21})
+```
+
+--- 
+
 - create(object, blockAfn)
 ```
 let u1 = await User.create({username: 'zhangsan', age: 20})
@@ -121,6 +128,8 @@ let u3 = await User.create({username: 'zhangsan'}, (u) => {
   u.age = 20
 })
 ```
+
+--- 
 
 - updateAll(object)
 ```
@@ -138,10 +147,29 @@ await u1.update({username: 'lisi2'}, (u) => {
   u.age = 21
 })
 ```
+
+--- 
+
 - save()
 ```
 let u1 = await User.create({username: 'zhangsan', age: 20})
 u1.username = 'lisi'
 await u1.save()
+```
+
+--- 
+
+- increment(field, value)
+```
+let u1 = await User.create({username: 'zhangsan', age: 20})
+await u1.increment('age', 10)
+```
+
+--- 
+
+- decrement(field, value)
+```
+let u1 = await User.create({username: 'zhangsan', age: 20})
+await u1.decrement('age', 5)
 ```
 
