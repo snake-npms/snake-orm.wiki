@@ -29,6 +29,16 @@ let users6 = await users5.where({username: 'ua'})
 
 --- 
 
+- not (options)
+```
+let users1 = await User.not({username: 'u1'})
+let users2 = await User.not({username: null})
+let users3 = await User.not({username: ['u1', 'u2']})
+```
+> return `user instance array` or `[]`
+
+--- 
+
 - select (fields) 
 ```
 let users1 = await User.where({username: 'ua'}).select('username')
@@ -81,6 +91,13 @@ let users1 = await User.limit(5).offset(1)
 
 --- 
 
+- paginate (page, perPage)
+```
+let users1 = await User.paginate(1, 20)
+```
+
+--- 
+
 - count ()
 ```
 let countUser = await User.count()
@@ -98,6 +115,20 @@ let sumAge = await User.sum('age')
 - avg (field)
 ```
 let avgAge = await User.avg('age')
+```
+
+--- 
+
+- min (field)
+```
+let minAge = await User.min('age')
+```
+
+--- 
+
+- max (field)
+```
+let maxAge = await User.max('age')
 ```
 
 --- 
