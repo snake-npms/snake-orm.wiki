@@ -7,17 +7,17 @@ await snakeOrmProxy.registerModelsWithPath(path.resolve(__dirname, './app/models
 ```
 ### Models
 - User
-```
+```bash
 const { SnakeModel }  = require('snake-orm')
 class User extends SnakeModel {
         static get database () {
 		return 'database_test'
 	}
 	
-	// custom table name
-	// static get table () {
-	// 	return 'users'
-	// }
+	# custom table name
+	# static get table () {
+	# 	return 'users'
+	# }
 	static onRegister () {
 		this.hasOne('wallet')
 		this.hasMany('orders')
@@ -31,13 +31,13 @@ class User extends SnakeModel {
 module.exports = User
 ```
 - Wallet 
-```
+```bash
 const { SnakeModel }  = require('snake-orm')
 class Wallet extends SnakeModel {	
-	// custom table name
-	// static get table () {
-	// 	return 'wallets'
-	// }
+	# custom table name
+	# static get table () {
+	# 	return 'wallets'
+	# }
 
 	static onRegister () {
 		this.belongsTo('user')
@@ -50,13 +50,13 @@ class Wallet extends SnakeModel {
 module.exports = Wallet
 ```
 - Order
-```
+```bash
 const { SnakeModel } = require('../../../../../index')
 class Order extends SnakeModel {	
-	// custom table name
-	// static get table () {
-	// 	return 'orders'
-	// }
+	# custom table name
+	# static get table () {
+	# 	return 'orders'
+	# }
 	
 	static onRegister () {
 		this.belongsTo('user')
@@ -69,14 +69,14 @@ class Order extends SnakeModel {
 module.exports = Order
 ```
 - OrderItem
-```
+```bash
 const { SnakeModel } = require('../../../../../index')
 class OrderItem extends SnakeModel {
 	
-	// custom table name
-	// static get table () {
-	// 	return 'order_items'
-	// }
+	# custom table name
+	# static get table () {
+	# 	return 'order_items'
+	# }
 	
 	static onRegister () {
 		this.belongsTo('order')
