@@ -99,16 +99,28 @@ Wallet.join('user')
 OrderItem.join('order')
 ```
 - Query
-```
-await User.getWallet()
-await User.getOrders()
-await User.getOrderItems()
-await Wallet.getUser()
-await OrderItem.getOrder()
+```bash
+# hasOne('wallet')
+await user.getWallet()
+# hasMany('orders')
+await user.getOrders()
+# hasMany('orderItems', {through: 'orders'})
+await user.getOrderItems()
+# belongsTo('user')
+await wallet.getUser()
+# belongsTo('order')
+await orderItem.getOrder()
 ```
 - Set
-```
-await User.setWallet(wallet)
-await User.setOrders(orders)
-await User.setOrderItems(orderItems)
+```bash
+# hasOne
+await user.setWallet(wallet)
+# hasMany
+await user.setOrders(orders)
+await user.addOrders(orders)
+await user.minusOrders(orders)
+# hasMany through
+await user.setOrderItems(orderItems)   // change all association
+await User.addOrderItems(orderItems)   // append
+await User.minusOrderItems(orderItems) // minus
 ```
