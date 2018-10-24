@@ -95,8 +95,8 @@ module.exports = OrderItem
 User.joins('wallet')
 User.joins('orders')
 User.joins('orderItems')
-Wallet.join('user')
-OrderItem.join('order')
+Wallet.joins('user')
+OrderItem.joins('order')
 ```
 - Query
 ```bash
