@@ -51,7 +51,7 @@ module.exports = Wallet
 ```
 - Order
 ```bash
-const { SnakeModel } = require('../../../../../index')
+const { SnakeModel } = require('snake-orm')
 class Order extends SnakeModel {	
 	# custom table name
 	# static get table () {
@@ -70,7 +70,7 @@ module.exports = Order
 ```
 - OrderItem
 ```bash
-const { SnakeModel } = require('../../../../../index')
+const { SnakeModel } = require('snake-orm')
 class OrderItem extends SnakeModel {
 	
 	# custom table name
